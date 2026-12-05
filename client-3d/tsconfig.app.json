@@ -29,9 +29,7 @@
     "types": [
       "vite/client",
       "@react-three/fiber",
-      "@react-three/drei",
-      "jest",
-      "@testing-library/jest-dom"
+      "@react-three/drei"
     ]
   },
   "include": ["src", "src/global.d.ts"]

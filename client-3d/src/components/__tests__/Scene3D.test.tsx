@@ -1,18 +1,19 @@
-import React from "react";
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import Scene3D from "../Scene3D";
 
-// Simple smoke test ensuring the component renders without crashing
-// Note: We pass minimal props to satisfy the component API.
+vi.mock("@react-three/fiber", () => ({
+  // jsdom has no WebGL. Test the scene's React shell independently.
+  Canvas: () => <div data-testid="scene-canvas" />,
+  useFrame: vi.fn(),
+  useThree: vi.fn(),
+}));
+
+vi.mock("@react-three/drei", () => ({ PointerLockControls: () => null }));
 
 describe("Scene3D", () => {
-  it("renders without throwing", () => {
-    const nodes = [];
-    const { container } = render(
-      <Scene3D nodes={nodes} />
-    );
-
-    // Expect the container to be in the document
-    expect(container).toBeTruthy();
+  it("mounts the scene canvas", () => {
+    render(<Scene3D nodes={[]} />);
+    expect(screen.getByTestId("scene-canvas")).toBeTruthy();
   });
-}); 
+});
